@@ -1,0 +1,49 @@
+Corresponding Source Code Offer — bucks-nexus-retro-libs-1.0.0
+================================================================
+
+This bundle distributes dynamically linked libraries licensed under the GNU
+Lesser General Public License (LGPL-2.1-or-later and LGPL-3.0-or-later, dual
+licensed with GPL-2.0-or-later where applicable), as well as permissively
+licensed open-source libraries (MIT, Zlib, BSD-3-Clause, Apache-2.0, FTL,
+libpng-2.0, bzip2-1.0.6). See NOTICE and LICENSES/ for the complete inventory.
+
+How to Obtain Corresponding Source Code
+---------------------------------------
+The complete corresponding source code archive for every LGPL/GPL component
+(as well as every source-built permissive component and MoltenVK source),
+together with the exact build and packaging scripts (build-oss-libs.sh and
+package-oss-libs.py) and upstream SHA-256 checksums, is hosted directly on
+the same GitHub Release as this binary library bundle:
+
+  https://github.com/longbucks/nexus-retro/releases/download/deps-nexus-retro-libs-1.0.0/bucks-nexus-retro-libs-1.0.0-sources.tar.xz
+
+All LGPL/GPL libraries in this bundle are built directly from unmodified
+upstream source tarballs with no proprietary patches.
+
+LGPL/GPL Components Covered in the Corresponding Source Archive:
+  - GNU libiconv 1.18 (LGPL-2.1-or-later): upstream-sources/libiconv-1.18.tar.gz
+  - GNU gettext (gettext-runtime / libintl) 0.25.1 (LGPL-2.1-or-later): upstream-sources/gettext-0.25.1.tar.xz
+  - GNU GMP 6.3.0 (LGPL-3.0-or-later OR GPL-2.0-or-later): upstream-sources/gmp-6.3.0.tar.xz
+  - GNU Nettle 3.10.2 (LGPL-3.0-or-later OR GPL-2.0-or-later): upstream-sources/nettle-3.10.2.tar.gz
+  - GNU libtasn1 4.20.0 (LGPL-2.1-or-later): upstream-sources/libtasn1-4.20.0.tar.gz
+  - GNU libunistring 1.3 (LGPL-3.0-or-later OR GPL-2.0-or-later): upstream-sources/libunistring-1.3.tar.xz
+  - GNU libidn2 2.3.8 (LGPL-3.0-or-later OR GPL-2.0-or-later): upstream-sources/libidn2-2.3.8.tar.gz
+  - GnuTLS 3.8.14 (LGPL-2.1-or-later): upstream-sources/gnutls-3.8.14.tar.xz
+  - GLib 2.84.4 (LGPL-2.1-or-later): upstream-sources/glib-2.84.4.tar.xz
+  - GStreamer 1.28.10 (LGPL-2.1-or-later): upstream-sources/gstreamer-1.28.10.tar.xz
+  - GStreamer gst-plugins-base 1.28.10 (LGPL-2.1-or-later): upstream-sources/gst-plugins-base-1.28.10.tar.xz
+  - GStreamer gst-plugins-good 1.28.10 (LGPL-2.1-or-later): upstream-sources/gst-plugins-good-1.28.10.tar.xz
+
+Right to Modify and Replace LGPL Libraries
+------------------------------------------
+In accordance with the GNU Lesser General Public License (LGPL-2.1 and
+LGPL-3.0), recipients are free to modify, rebuild, and replace any of the
+LGPL-licensed shared libraries (.dylib) in this bundle for use with Nexus
+Retro. Because these libraries are dynamically linked and loaded by Wine as
+an external process:
+
+  1. You may rebuild any library from the corresponding source archive using
+     the included build-oss-libs.sh script (or your own build configuration).
+  2. You may run Nexus Retro with your modified Wine/library installation via
+     the standard WINE_PATH environment variable (outside the checksum-sealed
+     managed CX24 directory, which verifies archive integrity against tampering).

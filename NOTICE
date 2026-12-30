@@ -1,0 +1,173 @@
+Bucks Labs Open-Source Runtime Library Bundle for Nexus Retro (1.0.0)
+========================================================================
+
+This archive contains open-source x86_64 macOS shared libraries and runtime
+plugins built or collected from unmodified upstream open-source releases for
+use by Nexus Retro with the pinned WineCX 24.0.7 engine.
+
+This bundle intentionally EXCLUDES Apple Game Porting Toolkit / D3DMetal,
+the proprietary Sikarugir launcher, SikarugirSdk.framework, Configure.app,
+and GPL-only GStreamer plugins (such as gst-plugins-ugly / x264 / a52dec).
+
+Verbatim license texts for every included component are provided in LICENSES/.
+Corresponding source code for all LGPL/GPL (and permissive source-built)
+components is provided alongside this release; see SOURCE-OFFER.
+
+Included Components
+-------------------
+
+- libinotify-kqueue 20240724
+  License: MIT
+  Upstream URL: https://github.com/libinotify-kqueue/libinotify-kqueue/archive/refs/tags/20240724.tar.gz
+  Upstream source archive: libinotify-kqueue-20240724.tar.gz (SHA-256: 120398ff95336d04f3ce7ac820e0490059625976264100dcc9af9d11e992b0ca)
+  License file(s): LICENSES/libinotify-kqueue-MIT.txt
+  Purpose: Direct @rpath/libinotify.0.dylib dependency of Wine bin/wineserver and lib/wine/x86_64-unix/winebus.so
+
+- zlib 1.3.1
+  License: Zlib
+  Upstream URL: https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.xz
+  Upstream source archive: zlib-1.3.1.tar.xz (SHA-256: 38ef96b8dfe510d42707d9c781877914792541133e1870841463bfa73f883e32)
+  License file(s): LICENSES/zlib-Zlib.txt
+  Purpose: Transitive dependency of FreeType, libpng, GnuTLS, GLib/GIO, and GStreamer plugins
+
+- bzip2 1.0.8
+  License: bzip2-1.0.6
+  Upstream URL: https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
+  Upstream source archive: bzip2-1.0.8.tar.gz (SHA-256: ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269)
+  License file(s): LICENSES/bzip2-1.0.6.txt
+  Purpose: Transitive dependency of FreeType and GStreamer matroska plugin
+
+- libpng 1.6.50
+  License: libpng-2.0
+  Upstream URL: https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.50.tar.gz
+  Upstream source archive: libpng-1.6.50.tar.gz (SHA-256: 71158e53cfdf2877bc99bcab33641d78df3f48e6e0daad030afe9cb8c031aa46)
+  License file(s): LICENSES/libpng-2.0.txt
+  Purpose: Transitive dependency of FreeType (PNG bitmap/color fonts) and GStreamer png plugin
+
+- brotli 1.2.1
+  License: MIT
+  Upstream URL: https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz
+  Upstream source archive: brotli-1.2.1.tar.gz (SHA-256: 98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f)
+  License file(s): LICENSES/brotli-MIT.txt
+  Purpose: Transitive dependency of FreeType (WOFF2 font decompression: libbrotlidec + libbrotlicommon)
+
+- FreeType 2.14.3
+  License: FTL OR GPL-2.0-or-later (distributed under FTL)
+  Upstream URL: https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz
+  Upstream source archive: freetype-2.14.3.tar.xz (SHA-256: 36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f)
+  License file(s): LICENSES/FreeType-LICENSE.txt, LICENSES/FreeType-FTL.txt
+  Purpose: dlopen("libfreetype.6.dylib") dependency of Wine win32u.so and dwrite.so for font rendering
+
+- GNU libiconv 1.18
+  License: LGPL-2.1-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/libiconv/libiconv-1.18.tar.gz
+  Upstream source archive: libiconv-1.18.tar.gz (SHA-256: 3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8)
+  License file(s): LICENSES/GNU-libiconv-LGPL-2.1.txt
+  Purpose: Transitive dependency of GNU gettext (libintl), libunistring, libidn2, GnuTLS, and GLib
+
+- GNU gettext (gettext-runtime / libintl) 0.25.1
+  License: LGPL-2.1-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/gettext/gettext-0.25.1.tar.xz
+  Upstream source archive: gettext-0.25.1.tar.xz (SHA-256: 2c8294be238f03fb3fa65b8051057e5b68167f3e21f08008070cf40a7051ba22)
+  License file(s): LICENSES/GNU-gettext-runtime-COPYING.txt, LICENSES/GNU-libintl-LGPL-2.1.txt
+  Purpose: Direct @rpath/libintl.8.dylib dependency of Wine winegstreamer.so and transitive dep of GLib/GStreamer/GnuTLS/libidn2
+
+- GNU GMP 6.3.0
+  License: LGPL-3.0-or-later OR GPL-2.0-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz
+  Upstream source archive: gmp-6.3.0.tar.xz (SHA-256: a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898)
+  License file(s): LICENSES/GNU-GMP-LGPL-3.0.txt, LICENSES/GNU-GMP-GPL-2.0.txt, LICENSES/GNU-GMP-GPL-3.0.txt
+  Purpose: Transitive cryptographic arithmetic dependency of Nettle (libhogweed) and GnuTLS
+
+- GNU Nettle 3.10.2
+  License: LGPL-3.0-or-later OR GPL-2.0-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz
+  Upstream source archive: nettle-3.10.2.tar.gz (SHA-256: fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5)
+  License file(s): LICENSES/GNU-Nettle-LGPL-3.0.txt, LICENSES/GNU-Nettle-GPL-2.0.txt, LICENSES/GNU-Nettle-GPL-3.0.txt
+  Purpose: Transitive cryptographic primitives (libnettle, libhogweed) dependency of GnuTLS
+
+- GNU libtasn1 4.20.0
+  License: LGPL-2.1-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.20.0.tar.gz
+  Upstream source archive: libtasn1-4.20.0.tar.gz (SHA-256: 92e0e3bd4c02d4aeee76036b2ddd83f0c732ba4cda5cb71d583272b23587a76c)
+  License file(s): LICENSES/GNU-libtasn1-LGPL-2.1.txt
+  Purpose: Transitive ASN.1 parser dependency of GnuTLS
+
+- GNU libunistring 1.3
+  License: LGPL-3.0-or-later OR GPL-2.0-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/libunistring/libunistring-1.3.tar.xz
+  Upstream source archive: libunistring-1.3.tar.xz (SHA-256: f245786c831d25150f3dfb4317cda1acc5e3f79a5da4ad073ddca58886569527)
+  License file(s): LICENSES/GNU-libunistring-LGPL-3.0.txt, LICENSES/GNU-libunistring-GPL-3.0.txt
+  Purpose: Transitive Unicode normalization dependency of libidn2 and GnuTLS
+
+- GNU libidn2 2.3.8
+  License: LGPL-3.0-or-later OR GPL-2.0-or-later
+  Upstream URL: https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz
+  Upstream source archive: libidn2-2.3.8.tar.gz (SHA-256: f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a)
+  License file(s): LICENSES/GNU-libidn2-LGPL-3.0.txt, LICENSES/GNU-libidn2-GPL-2.0.txt, LICENSES/GNU-libidn2-Unicode.txt
+  Purpose: Transitive IDNA hostname dependency of GnuTLS
+
+- GnuTLS 3.8.14
+  License: LGPL-2.1-or-later
+  Upstream URL: https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.14.tar.xz
+  Upstream source archive: gnutls-3.8.14.tar.xz (SHA-256: 7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a)
+  License file(s): LICENSES/GnuTLS-LGPL-2.1.txt
+  Purpose: dlopen("libgnutls.30.dylib") dependency of Wine bcrypt.so, crypt32.so, and secur32.so (TLS/HTTPS/crypto)
+
+- SDL2 2.32.10
+  License: Zlib
+  Upstream URL: https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz
+  Upstream source archive: SDL2-2.32.10.tar.gz (SHA-256: 5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165)
+  License file(s): LICENSES/SDL2-Zlib.txt
+  Purpose: dlopen("libSDL2-2.0.0.dylib") dependency of Wine winebus.so for controller/gamepad HID support
+
+- MoltenVK 1.4.0
+  License: Apache-2.0
+  Upstream URL: https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.0/MoltenVK-macos.tar
+  Upstream binary archive: MoltenVK-1.4.0-macos.tar (SHA-256: f4feaf6a4988352de8e6d49874ccc1cd6a45021e3cb476e8531bef7ecc73e93a)
+  Upstream source URL: https://github.com/KhronosGroup/MoltenVK/archive/refs/tags/v1.4.0.tar.gz
+  Upstream source archive: MoltenVK-1.4.0-src.tar.gz (SHA-256: fc74aef926ee3cd473fe260a93819c09fdc939bff669271a587e9ebaa43d4306)
+  License file(s): LICENSES/MoltenVK-Apache-2.0.txt
+  Purpose: dlopen("libMoltenVK.dylib") dependency of Wine winemac.so (Vulkan-over-Metal). Extracted x86_64 slice (minos 10.15) from unmodified official Khronos Group release binary.
+
+- libffi 3.4.8
+  License: MIT
+  Upstream URL: https://github.com/libffi/libffi/releases/download/v3.4.8/libffi-3.4.8.tar.gz
+  Upstream source archive: libffi-3.4.8.tar.gz (SHA-256: bc9842a18898bfacb0ed1252c4febcc7e78fa139fd27fdc7a3e30d9d9356119b)
+  License file(s): LICENSES/libffi-MIT.txt
+  Purpose: Transitive dependency of GLib (libgobject-2.0.0.dylib)
+
+- PCRE2 10.50
+  License: BSD-3-Clause
+  Upstream URL: https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2
+  Upstream source archive: pcre2-10.50.tar.bz2 (SHA-256: 7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d)
+  License file(s): LICENSES/PCRE2-BSD-3-Clause.txt
+  Purpose: Transitive dependency of GLib (libglib-2.0.0.dylib)
+
+- GLib 2.84.4
+  License: LGPL-2.1-or-later
+  Upstream URL: https://download.gnome.org/sources/glib/2.84/glib-2.84.4.tar.xz
+  Upstream source archive: glib-2.84.4.tar.xz (SHA-256: 8a9ea10943c36fc117e253f80c91e477b673525ae45762942858aef57631bb90)
+  License file(s): LICENSES/GLib-LGPL-2.1-or-later.txt
+  Purpose: Direct @rpath/libglib-2.0.0.dylib & @rpath/libgobject-2.0.0.dylib dependencies of Wine winegstreamer.so and transitive dep of GStreamer
+
+- GStreamer 1.28.10
+  License: LGPL-2.1-or-later
+  Upstream URL: https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-1.28.10.tar.xz
+  Upstream source archive: gstreamer-1.28.10.tar.xz (SHA-256: 041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8)
+  License file(s): LICENSES/GStreamer-LGPL-2.1.txt
+  Purpose: Direct @rpath/libgstreamer-1.0.0.dylib & @rpath/libgstbase-1.0.0.dylib dependencies of Wine winegstreamer.so, plus coreelements plugin and gst-plugin-scanner
+
+- GStreamer gst-plugins-base 1.28.10
+  License: LGPL-2.1-or-later
+  Upstream URL: https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-1.28.10.tar.xz
+  Upstream source archive: gst-plugins-base-1.28.10.tar.xz (SHA-256: b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab)
+  License file(s): LICENSES/GStreamer-Base-LGPL-2.1.txt
+  Purpose: Direct @rpath/libgstaudio/video/tag-1.0.0.dylib dependencies of Wine winegstreamer.so plus playback/convert/typefind LGPL plugins
+
+- GStreamer gst-plugins-good 1.28.10
+  License: LGPL-2.1-or-later
+  Upstream URL: https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-1.28.10.tar.xz
+  Upstream source archive: gst-plugins-good-1.28.10.tar.xz (SHA-256: 1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80)
+  License file(s): LICENSES/GStreamer-Good-LGPL-2.1.txt
+  Purpose: LGPL runtime demuxer/parser/audio/video plugins loaded dynamically by GStreamer for Wine media playback (no gst-plugins-ugly / no GPL plugins)
